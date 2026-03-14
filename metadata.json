@@ -1,0 +1,9 @@
+{
+  "name": "Kimbo Académico",
+  "description": "Plataforma de grupos de estudo para estudantes em Angola, facilitando a conexão entre 'Muxilas' e partilha de recursos académicos.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

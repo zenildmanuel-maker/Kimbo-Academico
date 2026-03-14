@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Student profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "description": "Email address" },
+        "university": { "type": "string", "description": "University name" },
+        "course": { "type": "string", "description": "Course name" },
+        "year": { "type": "integer", "description": "Current year of study" },
+        "bio": { "type": "string", "description": "Short bio" },
+        "photoURL": { "type": "string", "description": "Profile picture URL" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "university", "course"]
+    },
+    "StudyGroup": {
+      "title": "Study Group",
+      "description": "A group formed for studying specific subjects",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "course": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "members": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "course", "creatorId"]
+    },
+    "Book": {
+      "title": "Academic Resource",
+      "description": "PDFs or physical book locations",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "course": { "type": "string" },
+        "type": { "type": "string", "enum": ["pdf", "physical"] },
+        "url": { "type": "string", "description": "URL for PDF" },
+        "location": { "type": "string", "description": "Physical location description" },
+        "uploaderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "course", "type", "uploaderId"]
+    },
+    "FriendRequest": {
+      "title": "Friend Request",
+      "description": "Request to become study companions (Muxilas)",
+      "type": "object",
+      "properties": {
+        "fromId": { "type": "string" },
+        "toId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromId", "toId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/groups/{groupId}": {
+      "schema": "StudyGroup",
+      "description": "Study group documents"
+    },
+    "/books/{bookId}": {
+      "schema": "Book",
+      "description": "Academic resources documents"
+    },
+    "/friendRequests/{requestId}": {
+      "schema": "FriendRequest",
+      "description": "Friend request documents"
+    }
+  }
+}
